@@ -1,0 +1,28 @@
+{
+  "fields": [
+    {
+      "check": "equals",
+      "name": "approver",
+      "request": "approver",
+      "response": "plan.approver"
+    },
+    {
+      "check": "number_equals",
+      "name": "maximum amount",
+      "request": "maxAmount",
+      "response": "plan.limit"
+    },
+    {
+      "check": "equals",
+      "name": "currency",
+      "request": "currency",
+      "response": "plan.currency"
+    },
+    {
+      "check": "equals",
+      "name": "start time",
+      "request": "startsAt",
+      "response": "plan.starts_at"
+    }
+  ]
+}

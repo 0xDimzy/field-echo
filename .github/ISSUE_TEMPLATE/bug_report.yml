@@ -1,0 +1,17 @@
+name: Bug report
+description: Report incorrect field-echo behaviour with synthetic JSON
+labels: [bug]
+body:
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Synthetic request, response, and rules
+      description: Never include credentials, personal data, or private API responses.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual output
+    validations:
+      required: true
