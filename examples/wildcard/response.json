@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "items": [
+      {
+        "currency": "USD",
+        "limit": 100
+      },
+      {
+        "currency": "USD",
+        "limit": 500
+      }
+    ]
+  },
+  "status": "ready"
+}

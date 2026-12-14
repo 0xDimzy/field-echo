@@ -1,0 +1,19 @@
+{
+  "description": "Every item keeps its own limit, and every item is in the requested currency.",
+  "fields": [
+    {
+      "check": "number_equals",
+      "name": "item limit",
+      "request": "items[*].limit",
+      "response": "plan.items[*].limit"
+    },
+    {
+      "check": "equals",
+      "name": "item currency",
+      "request": "currency",
+      "response": "plan.items[*].currency"
+    }
+  ],
+  "name": "item limits",
+  "version": 1
+}

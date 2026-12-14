@@ -4,29 +4,42 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "field-echo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Detect ruled JSON fields that an API response dropped or changed"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "0xDimzy" }]
-keywords = ["api", "contract-testing", "json", "ci", "testing"]
+keywords = ["api", "contract-testing", "json", "ci", "testing", "pytest"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Software Development :: Testing",
 ]
+# No runtime dependencies, and no optional ones either: the pytest plugin is
+# an entry point that only loads when pytest is already installed, and the
+# test suite is unittest. CI installs `build` itself for the packaging job.
 dependencies = []
 
 [project.scripts]
 field-echo = "field_echo.cli:main"
 
+[project.entry-points."pytest11"]
+field_echo = "field_echo.pytest_plugin"
+
 [project.urls]
 Repository = "https://github.com/0xDimzy/field-echo"
 Issues = "https://github.com/0xDimzy/field-echo/issues"
+Documentation = "https://github.com/0xDimzy/field-echo/tree/main/docs"
+Changelog = "https://github.com/0xDimzy/field-echo/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

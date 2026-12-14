@@ -1,0 +1,62 @@
+name: field-echo
+description: >-
+  Check that ruled JSON fields from a request fixture survived into a
+  response fixture, unchanged. Local files only; the tool makes no network
+  requests.
+
+inputs:
+  request:
+    description: Path to the request JSON file, relative to the checkout.
+    required: true
+  response:
+    description: Path to the response JSON file, relative to the checkout.
+    required: true
+  rules:
+    description: >-
+      Path to the rules JSON file. When omitted, same-path starter rules are
+      built from the request.
+    required: false
+    default: ""
+  fail-on:
+    description: Lowest severity that fails the step (error, warning, or never).
+    required: false
+    default: "error"
+  format:
+    description: Report format (text, json, junit, or sarif).
+    required: false
+    default: "text"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    # No pip install: build isolation would fetch setuptools from PyPI,
+    # and the package has no dependencies to install anyway.  Running it
+    # from the action's own checkout keeps the check itself offline
+    # (actions/setup-python above may still download a Python).
+    - name: Check the contract
+      shell: bash
+      env:
+        FIELD_ECHO_ACTION_PATH: ${{ github.action_path }}
+        FIELD_ECHO_REQUEST: ${{ inputs.request }}
+        FIELD_ECHO_RESPONSE: ${{ inputs.response }}
+        FIELD_ECHO_RULES: ${{ inputs.rules }}
+        FIELD_ECHO_FAIL_ON: ${{ inputs.fail-on }}
+        FIELD_ECHO_FORMAT: ${{ inputs.format }}
+      run: |
+        args=(
+          check
+          "$FIELD_ECHO_REQUEST"
+          "$FIELD_ECHO_RESPONSE"
+          --fail-on "$FIELD_ECHO_FAIL_ON"
+          --format "$FIELD_ECHO_FORMAT"
+        )
+        if [[ -n "$FIELD_ECHO_RULES" ]]; then
+          args+=(--rules "$FIELD_ECHO_RULES")
+        fi
+        PYTHONPATH="$FIELD_ECHO_ACTION_PATH/src${PYTHONPATH:+:$PYTHONPATH}" \
+          python -m field_echo "${args[@]}"

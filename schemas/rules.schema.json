@@ -1,0 +1,358 @@
+{
+  "$defs": {
+    "field": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "oneOf": [
+              {
+                "not": {
+                  "required": [
+                    "expected"
+                  ]
+                },
+                "required": [
+                  "request"
+                ]
+              },
+              {
+                "not": {
+                  "required": [
+                    "request"
+                  ]
+                },
+                "required": [
+                  "expected"
+                ]
+              }
+            ]
+          },
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "present",
+                  "absent"
+                ]
+              }
+            },
+            "required": [
+              "check"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "expected"
+                  ]
+                },
+                {
+                  "required": [
+                    "normalize"
+                  ]
+                },
+                {
+                  "required": [
+                    "coerce"
+                  ]
+                },
+                {
+                  "required": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "tolerance"
+            ]
+          },
+          "then": {
+            "properties": {
+              "check": {
+                "const": "number_equals"
+              }
+            },
+            "required": [
+              "check"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "coerce"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "not": {
+                  "required": [
+                    "check"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "check": {
+                    "enum": [
+                      "equals",
+                      "unordered_equals",
+                      "one_of",
+                      "contains"
+                    ]
+                  }
+                },
+                "required": [
+                  "check"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "matches"
+                ]
+              }
+            },
+            "required": [
+              "check"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "request"
+              ]
+            },
+            "properties": {
+              "expected": {
+                "maxLength": 500,
+                "type": "string"
+              }
+            },
+            "required": [
+              "expected"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "type_is"
+                ]
+              }
+            },
+            "required": [
+              "check"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "request"
+                  ]
+                },
+                {
+                  "required": [
+                    "normalize"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "expected": {
+                "enum": [
+                  "null",
+                  "boolean",
+                  "number",
+                  "integer",
+                  "string",
+                  "array",
+                  "object"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "expected"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "one_of",
+                  "unordered_equals"
+                ]
+              }
+            },
+            "required": [
+              "check"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expected": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "check": {
+          "default": "equals",
+          "description": "Comparison to run.",
+          "enum": [
+            "equals",
+            "number_equals",
+            "present",
+            "absent",
+            "contains",
+            "unordered_equals",
+            "one_of",
+            "type_is",
+            "matches"
+          ],
+          "type": "string"
+        },
+        "coerce": {
+          "description": "String coercions; only accepted with 'equals', 'unordered_equals', 'one_of' and 'contains'.",
+          "items": {
+            "enum": [
+              "numeric_strings",
+              "bool_strings"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "expected": {
+          "description": "Literal expected value, instead of a request path. Every check except 'present' and 'absent' takes exactly one of 'request' and 'expected' ('type_is' and 'matches' take only 'expected'); 'present' and 'absent' take no 'expected' and may omit 'request' too."
+        },
+        "name": {
+          "description": "Human name used in reports. Defaults to a path.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "normalize": {
+          "description": "String normalisations applied before comparing; not accepted with 'present', 'absent' or 'type_is'.",
+          "items": {
+            "enum": [
+              "strip",
+              "casefold"
+            ],
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "redact": {
+          "default": false,
+          "description": "When true, this field's values are kept out of every report format.",
+          "type": "boolean"
+        },
+        "request": {
+          "$ref": "#/$defs/path",
+          "description": "Path of the value in the request. Optional for 'present' and 'absent', not accepted by 'type_is' or 'matches', and never together with 'expected'."
+        },
+        "required": {
+          "default": true,
+          "description": "When false, the rule is skipped if the request omits the field.",
+          "type": "boolean"
+        },
+        "response": {
+          "$ref": "#/$defs/path",
+          "description": "Path of the value in the response."
+        },
+        "severity": {
+          "default": "error",
+          "description": "Severity of findings from this field.",
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "type": "string"
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "pattern": "^\\s*(?:\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)|-(?:0+(?:\\.0*)?|\\.0+))(?:[eE][+-]?[0-9]+)?\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Allowed difference. Only accepted with the 'number_equals' check."
+        }
+      },
+      "required": [
+        "response"
+      ],
+      "type": "object"
+    },
+    "path": {
+      "description": "A dotted path (plan.items[0].limit, $ for the root, * and [*] wildcards) or a JSON Pointer (RFC 6901, /plan/items/0/limit, with ~0 and ~1 escapes; * is literal inside a pointer).",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Rules document for field-echo. The runtime validator in field-echo itself is authoritative: this schema cannot express every cross-field rule, such as matching wildcard counts between a request path and a response path, or whether a path parses. A document can satisfy this schema and still be rejected by 'field-echo validate'.",
+  "properties": {
+    "$schema": {
+      "description": "Pointer to this schema, for editors. Ignored at runtime.",
+      "type": "string"
+    },
+    "description": {
+      "description": "Longer explanation of the contract.",
+      "type": "string"
+    },
+    "fields": {
+      "description": "The fields that must survive from the request into the response.",
+      "items": {
+        "$ref": "#/$defs/field"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "name": {
+      "description": "Short name for the contract.",
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "description": "Rules format version. Optional; if present it must be 1.",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "fields"
+  ],
+  "title": "field-echo rules",
+  "type": "object"
+}

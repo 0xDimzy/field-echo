@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "plan contract",
+  "description": "Approver, limit, and currency must survive.",
+  "fields": [
+    {
+      "name": "approver",
+      "request": "approver",
+      "response": "plan.approver",
+      "check": "equals"
+    },
+    {
+      "name": "maximum amount",
+      "request": "maxAmount",
+      "response": "plan.limit",
+      "check": "number_equals"
+    },
+    {
+      "name": "currency",
+      "request": "currency",
+      "response": "plan.currency",
+      "check": "equals"
+    }
+  ]
+}

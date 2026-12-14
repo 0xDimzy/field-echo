@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "name": "passing plan",
+      "request": "passing-request.json",
+      "response": "passing-response.json",
+      "rules": "rules.json"
+    },
+    {
+      "name": "dropped approver",
+      "request": "failing-request.json",
+      "response": "failing-response.json",
+      "rules": "rules.json"
+    }
+  ]
+}

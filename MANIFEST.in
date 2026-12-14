@@ -1,0 +1,11 @@
+# setuptools already carries the README, licence, pyproject.toml, and the
+# package itself. These lines make the sdist a complete copy of the project:
+# documentation, examples, the rules schema, and the integration files.
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include action.yml .pre-commit-hooks.yaml
+recursive-include docs *.md
+recursive-include examples *.json *.md
+recursive-include schemas *.json
+recursive-include tests *.py
+global-exclude *.py[cod]
+prune .github

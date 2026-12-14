@@ -1,0 +1,13 @@
+{
+  "currency": "USD",
+  "items": [
+    {
+      "limit": "100.00",
+      "name": "first item"
+    },
+    {
+      "limit": "50.00",
+      "name": "second item"
+    }
+  ]
+}

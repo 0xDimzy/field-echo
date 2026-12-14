@@ -1,0 +1,11 @@
+- id: field-echo
+  name: field-echo
+  description: >-
+    Check that ruled JSON fields survived from a request fixture into a
+    response fixture. Supply the whole command in args, for example:
+    [check, fixtures/request.json, fixtures/response.json, --rules,
+    fixtures/rules.json] or [validate, fixtures/rules.json].
+  entry: field-echo
+  language: python
+  pass_filenames: false
+  always_run: true

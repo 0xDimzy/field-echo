@@ -1,0 +1,9 @@
+{
+  "plan": {
+    "approver": "user-42",
+    "currency": "USD",
+    "limit": 250,
+    "expires_at": "2027-02-01T09:00:00Z"
+  },
+  "status": "ready"
+}
